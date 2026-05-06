@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.ArrayList;
 
 class Student {
     private String name;
@@ -33,9 +34,9 @@ class Student {
 
 public class Main {
 
-    public static Student findOldestStudent(Student[] students) {
+    public static Student findOldestStudent(ArrayList<Student> students) {
 
-        Student oldest = students[0];
+        Student oldest = students.get(0);
 
         for (Student s : students) {
             if (s.getAge() > oldest.getAge()) {
@@ -45,7 +46,7 @@ public class Main {
 
         return oldest;
     }
-    public static int countAdults(Student[] students){
+    public static int countAdults(ArrayList<Student> students){
         int adultCount = 0;
 
         for (Student st : students) {
@@ -55,15 +56,40 @@ public class Main {
         }
         return adultCount;
     }
-    public static void displayStudents(Student[] students){
+    public static void displayStudents(ArrayList<Student> students){
         System.out.println("\n===== Student List =====");
         for (Student st : students) {
             System.out.println(st);
             //st.displayInfo();
         }
     }
+    public static int readValidAge(Scanner input) {
 
-    public static Student[] createStudents() {
+        int age;
+
+        while (true) {
+
+            try {
+
+                System.out.print("Enter age: ");
+                age = input.nextInt();
+
+                if (age < 0) {
+                    System.out.println("Age cannot be negative");
+                    continue;
+                }
+
+                return age;
+
+            } catch (Exception e) {
+
+                System.out.println("Invalid number");
+                input.nextLine();
+
+            }
+        }
+    }
+    public static ArrayList<Student> createStudents() {
 
         Scanner input = new Scanner(System.in);
 
@@ -72,10 +98,11 @@ public class Main {
 
         if (studentCount <= 0) {
             System.out.println("Invalid count");
-            return new Student[0];
+            return new ArrayList<>();
         }
 
-        Student[] students = new Student[studentCount];
+        //Student[] students = new Student[studentCount];
+        ArrayList<Student> students = new ArrayList<>();
 
         for (int i = 0; i < studentCount; i++) {
 
@@ -85,16 +112,19 @@ public class Main {
             String name = input.nextLine();
 
             System.out.print("Student " + (i + 1) + " Age: ");
-            int age = input.nextInt();
+            //int age = input.nextInt();
+            int age = readValidAge(input);
 
-            students[i] = new Student(name, age);
+            //students[i] = new Student(name, age);
+            students.add(new Student(name, age));
         }
 
         return students;
     }
     public static void main(String[] args) {
 
-        Student[] students = createStudents();
+
+        ArrayList<Student> students = createStudents();
 
         displayStudents(students);
 
