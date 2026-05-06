@@ -1,12 +1,20 @@
 import java.util.Scanner;
 
 class Student {
-    String name;
-    int age;
+    private String name;
+    private int age;
 
     Student(String name, int age) {
         this.name = name;
         this.age = age;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
     }
 
     void displayInfo() {
@@ -15,6 +23,11 @@ class Student {
 
     boolean isAdult() {
         return age >= 18;
+    }
+
+    @Override
+    public String toString() {
+        return "Student{name='" + name + "', age=" + age + "}";
     }
 }
 
@@ -25,31 +38,48 @@ public class Main {
         Student oldest = students[0];
 
         for (Student s : students) {
-            if (s.age > oldest.age) {
+            if (s.getAge() > oldest.getAge()) {
                 oldest = s;
             }
         }
 
         return oldest;
     }
+    public static int countAdults(Student[] students){
+        int adultCount = 0;
 
-    public static void main(String[] args) {
+        for (Student st : students) {
+            if (st.isAdult()) {
+                adultCount++;
+            }
+        }
+        return adultCount;
+    }
+    public static void displayStudents(Student[] students){
+        System.out.println("\n===== Student List =====");
+        for (Student st : students) {
+            System.out.println(st);
+            //st.displayInfo();
+        }
+    }
+
+    public static Student[] createStudents() {
+
         Scanner input = new Scanner(System.in);
 
-        System.out.print("How many Students? ");
+        System.out.print("How many students? ");
         int studentCount = input.nextInt();
 
         if (studentCount <= 0) {
             System.out.println("Invalid count");
-            return;
+            return new Student[0];
         }
 
         Student[] students = new Student[studentCount];
-        int adultCount = 0;
 
         for (int i = 0; i < studentCount; i++) {
 
-            input.nextLine(); // FIX buffer issue
+            input.nextLine();
 
             System.out.print("Student " + (i + 1) + " Name: ");
             String name = input.nextLine();
@@ -58,18 +88,17 @@ public class Main {
             int age = input.nextInt();
 
             students[i] = new Student(name, age);
-
-            if (students[i].isAdult()) {
-                adultCount++;
-            }
         }
 
-        System.out.println("\n===== Student List =====");
-        for (Student st : students) {
-            st.displayInfo();
-        }
+        return students;
+    }
+    public static void main(String[] args) {
 
-        System.out.println("Number of Adults: " + adultCount);
+        Student[] students = createStudents();
+
+        displayStudents(students);
+
+        System.out.println("Number of Adults: " + countAdults(students));
 
         Student oldest = findOldestStudent(students);
 
