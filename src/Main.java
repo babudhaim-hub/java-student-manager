@@ -1,5 +1,9 @@
 import java.util.Scanner;
 import java.util.ArrayList;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.File;
+import java.io.FileNotFoundException;
 
 class Student {
     private String name;
@@ -149,6 +153,50 @@ public class Main {
 
         return students;
     }
+
+    public static void saveStudentsToFile(ArrayList<Student> students) {
+
+        try {
+
+            FileWriter writer = new FileWriter("students.txt");
+
+            for (Student s : students) {
+
+                writer.write(s.getName() + "," + s.getAge() + "\n");
+            }
+
+            writer.close();
+
+            System.out.println("Students saved successfully.");
+
+        } catch (IOException e) {
+
+            System.out.println("Error saving students.");
+        }
+    }
+
+    public static void readStudentsFromFile() {
+
+        try {
+
+            File file = new File("students.txt");
+
+            Scanner reader = new Scanner(file);
+
+            while (reader.hasNextLine()) {
+
+                String line = reader.nextLine();
+
+                System.out.println(line);
+            }
+
+            reader.close();
+
+        } catch (FileNotFoundException e) {
+
+            System.out.println("File not found.");
+        }
+    }
     public static void main(String[] args) {
 
         ArrayList<Student> students = createStudents();
@@ -166,6 +214,10 @@ public class Main {
 
         System.out.println("\nOldest Student:");
         oldest.displayInfo();
+
+        saveStudentsToFile(students);
+
+        readStudentsFromFile();
     }
 
 
