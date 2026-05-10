@@ -63,7 +63,7 @@ public class Main {
             //st.displayInfo();
         }
     }
-    public static int readValidAge(Scanner input) {
+    public static int readValidAge(Scanner input, int studentNo) {
 
         int age;
 
@@ -71,14 +71,14 @@ public class Main {
 
             try {
 
-                System.out.print("Enter age: ");
+                System.out.print("Student " + studentNo + " Age: ");
                 age = input.nextInt();
 
                 if (age < 0) {
                     System.out.println("Age cannot be negative");
                     continue;
                 }
-
+                input.nextLine();
                 return age;
 
             } catch (Exception e) {
@@ -89,33 +89,61 @@ public class Main {
             }
         }
     }
+    public static int readValidStudentCount(Scanner input) {
+
+        int studentCount;
+
+        while (true) {
+
+            try {
+
+                System.out.print("How many students? ");
+                studentCount = input.nextInt();
+
+                if (studentCount < 0) {
+                    System.out.println("Student count cannot be negative");
+                    continue;
+                }
+
+                return studentCount;
+
+            } catch (Exception e) {
+
+                System.out.println("Invalid number");
+                input.nextLine();
+            }
+        }
+    }
+    public static String readValidName(Scanner input, int studentNo){
+        String name;
+
+        while (true) {
+
+            System.out.print("Student " + studentNo + " Name: ");
+            name = input.nextLine();
+
+            if (name.trim().isEmpty()) {
+                System.out.println("Name cannot be empty");
+            } else {
+                return name;
+            }
+        }
+    }
     public static ArrayList<Student> createStudents() {
 
         Scanner input = new Scanner(System.in);
 
-        System.out.print("How many students? ");
-        int studentCount = input.nextInt();
-
-        if (studentCount <= 0) {
-            System.out.println("Invalid count");
-            return new ArrayList<>();
-        }
+        int studentCount = readValidStudentCount(input);
+        input.nextLine();
 
         //Student[] students = new Student[studentCount];
         ArrayList<Student> students = new ArrayList<>();
 
         for (int i = 0; i < studentCount; i++) {
 
-            input.nextLine();
+            String name = readValidName(input, i+1);
+            int age = readValidAge(input, i+1);
 
-            System.out.print("Student " + (i + 1) + " Name: ");
-            String name = input.nextLine();
-
-            System.out.print("Student " + (i + 1) + " Age: ");
-            //int age = input.nextInt();
-            int age = readValidAge(input);
-
-            //students[i] = new Student(name, age);
             students.add(new Student(name, age));
         }
 
@@ -123,8 +151,12 @@ public class Main {
     }
     public static void main(String[] args) {
 
-
         ArrayList<Student> students = createStudents();
+
+        if (students.isEmpty()) {
+            System.out.println("No students to display.");
+            return;
+        }
 
         displayStudents(students);
 
